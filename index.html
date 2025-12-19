@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RC5 Block Cipher</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-cube"></i> RC5 Block Cipher</h1>
+            <p class="subtitle">Блочное шифрование алгоритмом RC5 с PKCS7 паддингом</p>
+        </header>
+
+        <div class="main-content">
+            <div class="card">
+                <h2><i class="fas fa-key"></i> Управление ключом</h2>
+                
+                <div class="input-group">
+                    <label for="key-input">
+                        <i class="fas fa-key"></i> Ключ (Base64 или текст, 16 байт):
+                    </label>
+                    <div class="input-with-button">
+                        <input type="text" id="key-input" placeholder="Введите ключ или сгенерируйте случайный">
+                        <button id="generate-key-btn" class="btn secondary">
+                            <i class="fas fa-random"></i> Случайный ключ
+                        </button>
+                    </div>
+                    <div class="key-info">
+                        <small>
+                            <i class="fas fa-info-circle"></i> 
+                            Ключ будет дополнен/обрезан до 16 байт. Base64 декодируется автоматически.
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-edit"></i> Ввод текста</h2>
+                
+                <div class="input-group">
+                    <label for="input-text">
+                        <i class="fas fa-comment"></i> Текст для шифрования/дешифрования:
+                    </label>
+                    <textarea id="input-text" rows="4" placeholder="Введите текст для шифрования или Base64 шифр для дешифрования"></textarea>
+                    <div class="char-counter">
+                        Символов: <span id="char-count">0</span>
+                        <span class="block-info"> | Блоки: <span id="block-count">0</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-cogs"></i> Операции</h2>
+                
+                <div class="button-group">
+                    <button id="encrypt-btn" class="btn success">
+                        <i class="fas fa-lock"></i> Зашифровать
+                    </button>
+                    <button id="decrypt-btn" class="btn warning">
+                        <i class="fas fa-unlock"></i> Расшифровать
+                    </button>
+                    <button id="clear-btn" class="btn danger">
+                        <i class="fas fa-trash"></i> Очистить
+                    </button>
+                    <button id="swap-btn" class="btn secondary">
+                        <i class="fas fa-exchange-alt"></i> Поменять местами
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-file-signature"></i> Результат</h2>
+                
+                <div class="input-group">
+                    <label for="output-text">
+                        <i class="fas fa-file-code"></i> Результат:
+                    </label>
+                    <textarea id="output-text" rows="4" placeholder="Здесь появится результат" readonly></textarea>
+                    <div class="result-actions">
+                        <button id="copy-output-btn" class="btn secondary small">
+                            <i class="fas fa-copy"></i> Копировать результат
+                        </button>
+                        <button id="copy-key-btn" class="btn secondary small">
+                            <i class="fas fa-key"></i> Копировать ключ
+                        </button>
+                        <button id="test-btn" class="btn primary small">
+                            <i class="fas fa-vial"></i> Тестировать
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card info-card">
+                <h2><i class="fas fa-info-circle"></i> О блочном RC5</h2>
+                
+                <div class="info-content">
+                    <p><strong>RC5 (блочная версия)</strong> — симметричный блочный алгоритм шифрования.</p>
+                    <p><strong>Параметры:</strong> RC5-32/12/16 (слово=32 бита, 12 раундов, ключ=16 байт)</p>
+                    <p><strong>Особенности блочной версии:</strong></p>
+                    <ul>
+                        <li>Работает с блоками по 8 байт (64 бита)</li>
+                        <li>Использует PKCS7 паддинг для выравнивания данных</li>
+                        <li>Прямое шифрование/дешифрование блоков</li>
+                        <li>Ключ дополняется/обрезается до 16 байт</li>
+                        <li>Поддержка ключей в Base64 и обычном тексте</li>
+                    </ul>
+                    <p><strong>Отличие от потокового RC5:</strong></p>
+                    <ul>
+                        <li>Блочный: шифрует 8-байтные блоки с паддингом</li>
+                        <li>Потоковый: генерирует поток ключей для XOR с данными</li>
+                        <li>Блочный: результат всегда кратен 8 байтам</li>
+                        <li>Потоковый: результат равен длине входных данных</li>
+                    </ul>
+                    <p><strong>Использование:</strong></p>
+                    <ol>
+                        <li>Введите или сгенерируйте ключ</li>
+                        <li>Введите текст для шифрования</li>
+                        <li>Нажмите "Зашифровать" (добавится паддинг)</li>
+                        <li>Для дешифрования введите Base64 и нажмите "Расшифровать"</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div id="notification" class="notification"></div>
+
+        <footer>
+            <p>
+                <i class="fas fa-code"></i> RC5 Block Cipher на JavaScript • 
+                <i class="fas fa-cube"></i> Блочная версия • 
+                <span id="status">Готов к работе</span>
+            </p>
+        </footer>
+    </div>
+
+    <script src="rc5-block.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
